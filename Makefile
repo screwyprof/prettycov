@@ -45,7 +45,7 @@ VALE_VERSION := v3.29.0
 # renovate: datasource=go depName=github.com/reviewdog/reviewdog
 REVIEWDOG_VERSION := v0.21.3
 # renovate: datasource=go depName=github.com/go-gremlins/gremlins
-GREMLINS_VERSION := v0.6.0
+GREMLINS_VERSION := v0.7.0
 # x/perf carries no semver tags, so this is the pseudo-version the proxy serves.
 # renovate: datasource=go depName=golang.org/x/perf
 BENCHSTAT_VERSION := v0.0.0-20261117185222-4febdb082b2c
