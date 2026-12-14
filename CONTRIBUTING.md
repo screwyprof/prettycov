@@ -42,7 +42,7 @@ written by hand, so raising the line means raising them.
 `make check` is what CI runs. One command and one list, so the two cannot drift. It prints the block
 to paste into a pull request:
 
-| target | what it asks |
+| Target | What it asks |
 | --- | --- |
 | `make test` | tests, with `-race` and `-shuffle=on` on both passes |
 | `make lint-all` | the linters [.golangci.yml](.golangci.yml) enables, over the whole tree, unfiltered |

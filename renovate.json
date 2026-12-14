@@ -51,6 +51,14 @@
 
   "customManagers": [
     {
+      "description": "The Google prose style Vale syncs. Pinned to a release: unpinned, `vale sync` fetched the newest, and v0.8.0's new rules failed docs-lint on two PRs that changed no prose.",
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.vale\\.ini$/"],
+      "matchStrings": [
+        "#\\s*renovate:\\s*datasource=(?<datasource>[a-z-]+?)\\s+depName=(?<depName>\\S+?)\\s*\\n\\s*Packages\\s*=\\s*\\S+/download/(?<currentValue>v[^/]+)/"
+      ]
+    },
+    {
       "description": "The Makefile's *_VERSION pins. Every tool is fetched with `go run pkg@version`, so the version lives beside the command that uses it rather than in go.mod — which is why no bot read them until this.",
       "customType": "regex",
       "managerFilePatterns": ["/^Makefile$/"],
