@@ -127,7 +127,7 @@ it works on a CI artefact or on a repository you have not checked out.
 
 ## Commands
 
-| command | |
+| Command | |
 | --- | --- |
 | `report` | draw the packages and what they cover, one row each |
 | `misses` | print where the uncovered statements are, as `file:line:col` |
