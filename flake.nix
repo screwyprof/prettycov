@@ -55,8 +55,10 @@
 
             # Register the hook on shell entry so nix users never have to remember `make hooks`.
             # Guarded and quiet: entering the shell must not fail because of it.
+            # On every entry, not only when missing: nixpkgs' hook runs pre-commit by store path, which
+            # a lock update and a garbage collection leave dangling.
             shellHook = ''
-              if [ -d .git ] && ! grep -q pre-commit .git/hooks/pre-commit 2>/dev/null; then
+              if [ -d .git ]; then
                 pre-commit install >/dev/null 2>&1 || true
               fi
             '';
