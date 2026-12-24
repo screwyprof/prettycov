@@ -229,6 +229,7 @@ func TestPathTreeGetEmptyKeyIsNilOnAnAbsoluteProfile(t *testing.T) {
 
 	require.NotNil(t, tree.Get("/"), "the filesystem root still resolves under its own spelling")
 	assert.Nil(t, tree.Get(""), `Get("") names no node`)
+	assert.Nil(t, tree.Get("./"), `nor does "./", which is "" once stripped`)
 }
 
 // A segment of the collapsed root that is also a package inside it resolves to the package, which

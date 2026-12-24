@@ -189,7 +189,7 @@ func (b *walker) visible(tree *PathTree, level Depth) int {
 
 	size := len(tree.Children)
 	if b.files {
-		size += len(tree.Files)
+		size += len(tree.Files) //nomutant:remove-self-assignments capacity only; bench-cmp guards it
 	}
 
 	// Grown to the child count that is already known. Without it append doubles, which overshoots

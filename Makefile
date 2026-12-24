@@ -41,11 +41,11 @@ GOBCO_VERSION := v1.3.4
 GOLANGCI_VERSION := v2.16.0
 # vale-cli, not errata-ai: module moved at v3.20.0, old path still serves the tags and then refuses.
 # renovate: datasource=go depName=github.com/vale-cli/vale/v3
-VALE_VERSION := v3.30.0
+VALE_VERSION := v3.32.0
 # renovate: datasource=go depName=github.com/reviewdog/reviewdog
 REVIEWDOG_VERSION := v0.21.3
 # renovate: datasource=go depName=github.com/go-gremlins/gremlins
-GREMLINS_VERSION := v0.8.0
+GREMLINS_VERSION := v0.10.0
 # x/perf carries no semver tags, so this is the pseudo-version the proxy serves.
 # renovate: datasource=go depName=golang.org/x/perf
 BENCHSTAT_VERSION := v0.0.0-20261209194708-331cfee220ce
@@ -236,10 +236,6 @@ cover-branches: ## report conditions never evaluated both ways
 # --timeout-coefficient: idle runs time out below 5, and 100 costs nothing unless a mutant hangs.
 #
 # The gate reads the counts, not --threshold-*, which v0.6.0 reads as 0.
-#
-# "Not covered" is worth reading but not chasing: those land on `switch { case <expr>: }` lines and
-# package-level var initialisers, neither of which Go's cover instruments where gremlins looks.
-# cover-branches is the one that answers for those.
 mutate: ## run mutation testing; fails if a mutant lived or timed out
 	@echo -e "$(OK_COLOR)==> Mutation testing$(NO_COLOR)"
 	@test -n "$(GO_FILES)" || { echo "no Go files; this needs a git checkout"; exit 1; }
@@ -249,8 +245,8 @@ mutate: ## run mutation testing; fails if a mutant lived or timed out
 		unleash --timeout-coefficient=100 . 2>&1) | tee "$$out"; \
 	 grep -qE '^Killed: [1-9]' "$$out" || { echo "mutate: no mutant was killed"; exit 1; }; \
 	 grep -qE '^Killed: [0-9]+, Lived: 0,' "$$out" || { echo "mutate: a mutant lived"; exit 1; }; \
-	 grep -qE '^Timed out: 0,' "$$out" \
-		|| { echo "mutate: a mutant timed out: it hangs the tests, or the machine stalled"; exit 1; }
+	 grep -qE '^Timed out: 0, Run timed out: 0,.* Errored: 0' "$$out" \
+		|| { echo "mutate: a mutant timed out or errored: it hangs the tests, or the machine stalled"; exit 1; }
 
 # Dogfooding: prettycov's own report on its own profile. Run from source rather than an installed
 # binary, so a change to the printer shows up here before it is ever released.
