@@ -51,7 +51,7 @@ func parse(profiles []*cover.Profile) ([]FileCoverage, error) {
 	// is the run's memory for a CLI, and worth knowing for a caller that keeps one file of many.
 	blocks := 0
 	for _, profile := range profiles {
-		blocks += len(profile.Blocks)
+		blocks += len(profile.Blocks) //nomutant:remove-self-assignments capacity only; bench-cmp guards it
 	}
 
 	slab := make([]Block, 0, blocks)
